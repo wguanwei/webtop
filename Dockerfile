@@ -37,10 +37,11 @@ ENV GTK_IM_MODULE=fcitx \
 #                            libGLESv2.so.2，缺失时程序会直接 Aborted（界面起不来）
 # 说明：先摘掉 docker / mozillateam 两个第三方源（国内网络下常握手失败并拖垮整个 apt-get update），
 #       再把官方源换成阿里云镜像。若你的构建环境在境外，可把下面的 sed 一段整段删掉。
-RUN rm -f /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/*mozillateam* \
- && sed -i 's|archive.ubuntu.com|mirrors.aliyun.com|g; s|security.ubuntu.com|mirrors.aliyun.com|g' \
-      /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true \
- && apt-get update \
+#RUN rm -f /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/*mozillateam* \
+ #&& sed -i 's|archive.ubuntu.com|mirrors.aliyun.com|g; s|security.ubuntu.com|mirrors.aliyun.com|g' \
+ #     /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true \
+ #&& apt-get update \
+ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       fonts-noto-cjk \
       fonts-wqy-zenhei \
